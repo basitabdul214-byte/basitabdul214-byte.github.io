@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- ============================================================= -->
+<!-- 👇 SEO META (Google ke liye). Apna naam/keywords yahan badlein -->
+<!-- ============================================================= -->
+<title>YOUR NAME — SEO Specialist | Technical & Content SEO</title>
+<meta name="description" content="SEO Specialist with 4+ years of experience in technical SEO, content strategy, and link building. Driving organic traffic and rankings for SaaS, e-commerce, and local businesses." />
+<meta name="author" content="YOUR NAME" />
+<meta property="og:title" content="YOUR NAME — SEO Specialist" />
+<meta property="og:description" content="4+ years driving organic growth: technical SEO, content, and links." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#F6F7F9;
+    --surface:#FFFFFF;
+    --ink:#0F1729;
+    --muted:#5B6472;
+    --accent:#4F46E5;     /* indigo - brand */
+    --accent-2:#10B981;   /* emerald - growth / up */
+    --line:#E6E9EF;
+    --soft:#EEF0F6;
+    --shadow:0 1px 2px rgba(16,23,41,.04),0 12px 30px rgba(16,23,41,.06);
+    --radius:16px;
+    --maxw:1100px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.15;letter-spacing:-.02em}
+  .mono{font-family:'Space Mono',monospace}
+  a{color:inherit;text-decoration:none}
+  section{padding:90px 0}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);display:inline-block}
+  .section-title{font-size:clamp(28px,4vw,40px);margin:14px 0 14px}
+  .section-sub{color:var(--muted);max-width:560px;font-size:16px}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    backdrop-filter:saturate(140%) blur(10px);
+    background:rgba(246,247,249,.8);
+    border-bottom:1px solid transparent;transition:border-color .3s,background .3s;
+  }
+  header.scrolled{border-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-family:'Space Grotesk';font-weight:700;font-size:18px;letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:6px;align-items:center}
+  .nav-links a{
+    font-size:14px;color:var(--muted);padding:8px 14px;border-radius:9px;transition:.2s;font-weight:500;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--soft)}
+  .nav-cta{background:var(--ink);color:#fff !important;padding:9px 18px !important;border-radius:10px !important}
+  .nav-cta:hover{background:var(--accent)}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+  .burger span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+
+  /* ---------- HERO ---------- */
+  .hero{padding-top:150px;padding-bottom:70px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(38px,6vw,64px);margin:18px 0}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.lead{color:var(--muted);font-size:18px;max-width:520px;margin-bottom:30px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    padding:13px 24px;border-radius:11px;font-weight:600;font-size:15px;
+    display:inline-flex;align-items:center;gap:8px;transition:.2s;cursor:pointer;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(79,70,229,.3)}
+  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink)}
+
+  .hero-stats{display:flex;gap:30px;margin-top:42px;flex-wrap:wrap}
+  .hero-stats .stat .num{font-family:'Space Grotesk';font-weight:700;font-size:30px}
+  .hero-stats .stat .num span{color:var(--accent-2)}
+  .hero-stats .stat .lbl{font-size:13px;color:var(--muted)}
+
+  /* ---------- HERO SIGNATURE: RANK LADDER ---------- */
+  .rankcard{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px;
+  }
+  .rankcard .rc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .rc-head .q{font-family:'Space Mono';font-size:13px;color:var(--muted)}
+  .rc-head .pill{font-family:'Space Mono';font-size:11px;background:var(--soft);padding:4px 10px;border-radius:20px;color:var(--accent)}
+  .rc-sub{font-family:'Space Mono';font-size:11px;color:var(--muted);margin-bottom:16px}
+  .rank-row{
+    display:flex;align-items:center;gap:14px;padding:11px 12px;border-radius:10px;margin-bottom:6px;
+    background:var(--bg);border:1px solid transparent;transition:.4s;
+  }
+  .rank-row.win{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.25)}
+  .rank-pos{
+    font-family:'Space Mono';font-weight:700;font-size:14px;width:34px;height:34px;border-radius:8px;
+    background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none;
+  }
+  .rank-row.win .rank-pos{background:var(--accent-2);color:#fff;border-color:var(--accent-2)}
+  .rank-name{flex:1;font-size:14px;font-weight:500}
+  .rank-name small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+  .rank-move{font-family:'Space Mono';font-size:12px;color:var(--accent-2);font-weight:700}
+  .rank-move.down{color:#9aa3b2}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+  .about-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px;
+  }
+  .about-card p{color:var(--muted);margin-bottom:16px}
+  .meta-list{list-style:none;margin-top:8px}
+  .meta-list li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+  .meta-list li:first-child{border-top:0}
+  .meta-list b{min-width:110px;color:var(--ink)}
+  .meta-list span{color:var(--muted)}
+
+  /* ---------- SKILLS ---------- */
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .skill{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.25s;
+  }
+  .skill:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--accent)}
+  .skill .ic{
+    width:42px;height:42px;border-radius:11px;background:var(--soft);color:var(--accent);
+    display:grid;place-items:center;margin-bottom:14px;font-size:20px;
+  }
+  .skill h3{font-size:17px;margin-bottom:10px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-family:'Space Mono';font-size:11.5px;background:var(--bg);border:1px solid var(--line);
+    color:var(--muted);padding:5px 10px;border-radius:7px}
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{margin-top:44px;position:relative;padding-left:30px}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .exp{position:relative;margin-bottom:34px}
+  .exp::before{content:"";position:absolute;left:-30px;top:5px;width:16px;height:16px;border-radius:50%;
+    background:var(--surface);border:3px solid var(--accent)}
+  .exp .when{font-family:'Space Mono';font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+  .exp h3{font-size:19px;margin:4px 0 2px}
+  .exp .co{color:var(--muted);font-size:14px;margin-bottom:12px;font-weight:500}
+  .exp ul{list-style:none}
+  .exp ul li{position:relative;padding-left:20px;margin-bottom:8px;color:var(--muted);font-size:14.5px}
+  .exp ul li::before{content:"▸";position:absolute;left:0;color:var(--accent-2)}
+  .exp ul li b{color:var(--ink)}
+
+  /* ---------- CASE STUDIES ---------- */
+  .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:42px}
+  .case{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;transition:.25s;display:flex;flex-direction:column;
+  }
+  .case:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--accent)}
+  .case .badge{font-family:'Space Mono';font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:12px}
+  .case h3{font-size:19px;margin-bottom:8px}
+  .case p{color:var(--muted);font-size:14.5px;margin-bottom:16px;flex:1}
+  .case .metrics{display:flex;gap:18px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)}
+  .case .metrics .m .v{font-family:'Space Grotesk';font-weight:700;font-size:20px;color:var(--accent-2)}
+  .case .metrics .m .k{font-size:11.5px;color:var(--muted)}
+  .case .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--ink);color:#fff;border-radius:24px;padding:56px 40px;text-align:center;margin:0 24px;
+  }
+  .contact .eyebrow{color:#A5B4FC}.contact .eyebrow::before{background:#A5B4FC}
+  .contact h2{color:#fff;font-size:clamp(28px,4vw,42px);margin:14px 0}
+  .contact p{color:#AEB6C6;max-width:520px;margin:0 auto 30px}
+  .contact-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .contact .btn-primary{background:#fff;color:var(--ink)}
+  .contact .btn-primary:hover{background:var(--accent);color:#fff}
+  .contact .btn-ghost{background:transparent;border-color:rgba(255,255,255,.25);color:#fff}
+  .contact .btn-ghost:hover{border-color:#fff}
+
+  footer{padding:30px 0;text-align:center;color:var(--muted);font-size:13px}
+  footer .socials{display:flex;gap:18px;justify-content:center;margin-bottom:14px}
+  footer .socials a{color:var(--muted);transition:.2s}
+  footer .socials a:hover{color:var(--accent)}
+
+  /* ---------- REVEAL ANIMATION ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:880px){
+    .hero-grid,.about-grid{grid-template-columns:1fr;gap:36px}
+    .skill-grid{grid-template-columns:1fr 1fr}
+    .cases{grid-template-columns:1fr}
+    .nav-links{
+      position:fixed;top:72px;right:0;left:0;background:var(--surface);flex-direction:column;
+      padding:16px;gap:4px;border-bottom:1px solid var(--line);transform:translateY(-150%);
+      transition:.35s;align-items:stretch;
+    }
+    .nav-links.open{transform:none}
+    .nav-links a{padding:12px 14px}
+    .burger{display:flex}
+  }
+  @media(max-width:520px){.skill-grid{grid-template-columns:1fr}.contact{padding:40px 22px}}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ NAV ============================ -->
+<header id="top">
+  <div class="wrap nav">
+    <!-- 👇 Apne initials/naam yahan -->
+    <a href="#top" class="logo">YOUR<span>NAME.</span></a>
+    <nav class="nav-links" id="menu">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Case Studies</a>
+      <a href="#contact" class="nav-cta">Hire Me</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">SEO Specialist · 4+ Years</span>
+      <!-- 👇 Apna naam yahan -->
+      <h1>I help brands <em>climb</em> to the top of Google.</h1>
+      <p class="lead">
+        I'm <b>YOUR NAME</b>, an SEO Specialist with 4+ years turning organic search into a
+        predictable growth channel — through technical fixes, content that ranks, and links that matter.
+      </p>
+      <div class="btns">
+        <a href="#contact" class="btn btn-primary">Let's Talk Growth →</a>
+        <!-- 👇 Resume PDF ka naam (file repo mein upload karni hogi) -->
+        <a href="resume.pdf" class="btn btn-ghost">Download Resume</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">Years Experience</div></div>
+        <div class="stat"><div class="num"><span data-count="180">0</span>%</div><div class="lbl">Avg. Traffic Growth</div></div>
+        <div class="stat"><div class="num"><span data-count="350">0</span>+</div><div class="lbl">Keywords on Page 1</div></div>
+      </div>
+    </div>
+
+    <!-- SIGNATURE: animated SERP rank ladder -->
+    <div class="rankcard reveal" aria-hidden="true">
+      <div class="rc-head">
+        <span class="q">⌕  "best project management software"</span>
+        <span class="pill">Live SERP</span>
+      </div>
+      <div class="rc-sub">Tracking · last 90 days</div>
+      <div id="ladder">
+        <div class="rank-row" data-pos="9"><div class="rank-pos">9</div><div class="rank-name">yourclient.com<small>Your campaign</small></div><div class="rank-move down">—</div></div>
+        <div class="rank-row" data-pos="6"><div class="rank-pos">6</div><div class="rank-name">competitor-a.com<small>Competitor</small></div><div class="rank-move down">▾ 1</div></div>
+        <div class="rank-row" data-pos="3"><div class="rank-pos">3</div><div class="rank-name">competitor-b.com<small>Competitor</small></div><div class="rank-move down">—</div></div>
+        <div class="rank-row" data-pos="1"><div class="rank-pos">1</div><div class="rank-name">authority-site.com<small>Competitor</small></div><div class="rank-move down">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ABOUT ============================ -->
+<section id="about">
+  <div class="wrap">
+    <span class="eyebrow">About</span>
+    <h2 class="section-title reveal">SEO that ladders up to revenue —<br>not just rankings.</h2>
+    <div class="about-grid" style="margin-top:34px">
+      <div class="about-card reveal">
+        <p>
+          For 4+ years I've owned organic search end to end: auditing technical health, mapping
+          keywords to intent, building content that earns rankings, and running outreach that lands
+          authority links. I work the way an analyst thinks — every change tied to a metric.
+        </p>
+        <p>
+          I've worked across <b>SaaS, e-commerce, and local</b> niches, and I'm fluent in the full stack:
+          Ahrefs, Semrush, GSC, GA4, Screaming Frog, and Looker Studio. My north star is qualified
+          organic traffic that converts.
+        </p>
+      </div>
+      <div class="about-card reveal">
+        <ul class="meta-list">
+          <li><b>Location</b><span>Lahore, Pakistan · Remote-friendly</span></li>
+          <li><b>Experience</b><span>4+ years in SEO &amp; content</span></li>
+          <li><b>Focus</b><span>Technical SEO · Content · Link Building</span></li>
+          <li><b>Industries</b><span>SaaS · E-commerce · Local · B2B</span></li>
+          <li><b>Availability</b><span>Open for freelance &amp; full-time</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SKILLS ============================ -->
+<section id="skills">
+  <div class="wrap">
+    <span class="eyebrow">Toolstack</span>
+    <h2 class="section-title reveal">Skills &amp; tools I run every day</h2>
+    <p class="section-sub reveal">From crawl to conversion — the full SEO workflow under one roof.</p>
+    <div class="skill-grid">
+      <div class="skill reveal"><div class="ic">⚙️</div><h3>Technical SEO</h3>
+        <div class="tags"><span class="tag">Site Audits</span><span class="tag">Core Web Vitals</span><span class="tag">Indexing</span><span class="tag">Schema / Structured Data</span><span class="tag">Crawl Budget</span><span class="tag">Robots / Sitemaps</span></div></div>
+      <div class="skill reveal"><div class="ic">📝</div><h3>On-Page &amp; Content</h3>
+        <div class="tags"><span class="tag">Keyword Mapping</span><span class="tag">Search Intent</span><span class="tag">Topical Clusters</span><span class="tag">Meta &amp; Headings</span><span class="tag">Internal Linking</span><span class="tag">SurferSEO</span></div></div>
+      <div class="skill reveal"><div class="ic">🔗</div><h3>Off-Page &amp; Links</h3>
+        <div class="tags"><span class="tag">Link Building</span><span class="tag">Digital PR</span><span class="tag">Guest Posting</span><span class="tag">Outreach</span><span class="tag">Backlink Audits</span><span class="tag">Disavow</span></div></div>
+      <div class="skill reveal"><div class="ic">🔍</div><h3>Research</h3>
+        <div class="tags"><span class="tag">Ahrefs</span><span class="tag">Semrush</span><span class="tag">Keyword Gap</span><span class="tag">Competitor Analysis</span><span class="tag">SERP Analysis</span></div></div>
+      <div class="skill reveal"><div class="ic">📊</div><h3>Analytics &amp; Reporting</h3>
+        <div class="tags"><span class="tag">GA4</span><span class="tag">Search Console</span><span class="tag">Looker Studio</span><span class="tag">GTM</span><span class="tag">Screaming Frog</span></div></div>
+      <div class="skill reveal"><div class="ic">🧩</div><h3>Platforms &amp; CMS</h3>
+        <div class="tags"><span class="tag">WordPress</span><span class="tag">Yoast / RankMath</span><span class="tag">Shopify</span><span class="tag">Webflow</span><span class="tag">HTML/CSS basics</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EXPERIENCE ============================ -->
+<section id="experience">
+  <div class="wrap">
+    <span class="eyebrow">Experience</span>
+    <h2 class="section-title reveal">Where I've driven growth</h2>
+    <div class="timeline">
+      <!-- 👇 Apni real jobs yahan badlein -->
+      <div class="exp reveal">
+        <div class="when">2023 — Present</div>
+        <h3>Senior SEO Specialist</h3>
+        <div class="co">Company Name · Lahore / Remote</div>
+        <ul>
+          <li><b>Organic growth:</b> Grew monthly organic sessions by <b>180%+</b> across 5 client sites via technical fixes and a topical-cluster content engine.</li>
+          <li><b>Technical SEO:</b> Led full audits resolving indexing, Core Web Vitals, and schema issues — improving crawl efficiency and rich-result coverage.</li>
+          <li><b>Link building:</b> Ran outreach &amp; digital PR campaigns earning <b>120+</b> authority backlinks (DR 40+).</li>
+          <li><b>Reporting:</b> Built Looker Studio dashboards tying rankings to traffic and conversions for stakeholders.</li>
+        </ul>
+      </div>
+      <div class="exp reveal">
+        <div class="when">2021 — 2023</div>
+        <h3>SEO Specialist</h3>
+        <div class="co">Company Name · Agency</div>
+        <ul>
+          <li>Managed on-page &amp; content SEO for <b>10+</b> e-commerce and SaaS clients.</li>
+          <li>Took multiple money keywords from page 3 to <b>top 3</b> through intent-led content and internal linking.</li>
+          <li>Reduced index bloat and fixed duplicate-content issues, recovering lost organic traffic.</li>
+        </ul>
+      </div>
+      <div class="exp reveal">
+        <div class="when">2020 — 2021</div>
+        <h3>SEO Executive</h3>
+        <div class="co">Company Name</div>
+        <ul>
+          <li>Performed keyword research, competitor analysis, and on-page optimization.</li>
+          <li>Built monthly performance reports in GA4 &amp; Search Console.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CASE STUDIES ============================ -->
+<section id="work">
+  <div class="wrap">
+    <span class="eyebrow">Case Studies</span>
+    <h2 class="section-title reveal">Selected results</h2>
+    <p class="section-sub reveal">A few projects where SEO moved the numbers that matter.</p>
+    <div class="cases">
+      <!-- 👇 Apne real projects/results yahan badlein -->
+      <div class="case reveal">
+        <span class="badge">SaaS · 0 → Scale</span>
+        <h3>SaaS Organic Growth from Scratch</h3>
+        <p>Built a topic-cluster content strategy and technical foundation for a new SaaS, taking it from near-zero to a steady organic pipeline in 8 months.</p>
+        <div class="stack"><span class="tag">Technical SEO</span><span class="tag">Content Clusters</span><span class="tag">Ahrefs</span></div>
+        <div class="metrics">
+          <div class="m"><div class="v">+312%</div><div class="k">Organic Traffic</div></div>
+          <div class="m"><div class="v">85+</div><div class="k">Page-1 Keywords</div></div>
+          <div class="m"><div class="v">8 mo</div><div class="k">Timeframe</div></div>
+        </div>
+      </div>
+      <div class="case reveal">
+        <span class="badge">E-commerce · Recovery</span>
+        <h3>Technical SEO Recovery</h3>
+        <p>Diagnosed an indexing &amp; duplicate-content crisis on a 10k-page store, fixed faceted navigation and canonicals, and recovered lost rankings.</p>
+        <div class="stack"><span class="tag">Screaming Frog</span><span class="tag">Canonicals</span><span class="tag">Schema</span></div>
+        <div class="metrics">
+          <div class="m"><div class="v">+64%</div><div class="k">Indexed Pages</div></div>
+          <div class="m"><div class="v">-40%</div><div class="k">Crawl Waste</div></div>
+        </div>
+      </div>
+      <div class="case reveal">
+        <span class="badge">Local SEO</span>
+        <h3>Local Visibility &amp; Map Pack</h3>
+        <p>Optimized Google Business Profile, local citations, and location pages for a multi-branch service business to dominate the local map pack.</p>
+        <div class="stack"><span class="tag">GBP</span><span class="tag">Citations</span><span class="tag">Reviews</span></div>
+        <div class="metrics">
+          <div class="m"><div class="v">3x</div><div class="k">Map Pack Calls</div></div>
+          <div class="m"><div class="v">Top 3</div><div class="k">Local Pack</div></div>
+        </div>
+      </div>
+      <div class="case reveal">
+        <span class="badge">Link Building</span>
+        <h3>Digital PR &amp; Authority Links</h3>
+        <p>Ran a data-led outreach campaign that earned high-DR editorial links, lifting domain authority and rankings for competitive head terms.</p>
+        <div class="stack"><span class="tag">Outreach</span><span class="tag">Digital PR</span><span class="tag">HARO</span></div>
+        <div class="metrics">
+          <div class="m"><div class="v">120+</div><div class="k">Backlinks</div></div>
+          <div class="m"><div class="v">+18</div><div class="k">Domain Rating</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<section id="contact">
+  <div class="contact reveal">
+    <span class="eyebrow">Contact</span>
+    <h2>Let's grow your organic traffic.</h2>
+    <p>Need a technical audit, a content strategy, or someone to own SEO end to end? I'm one message away.</p>
+    <div class="contact-btns">
+      <!-- 👇 Apna email yahan -->
+      <a href="mailto:youremail@gmail.com" class="btn btn-primary">📧 Email Me</a>
+      <a href="https://wa.me/923000000000" class="btn btn-ghost">💬 WhatsApp</a>
+      <a href="https://linkedin.com/in/yourprofile" class="btn btn-ghost">in LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="socials">
+    <a href="https://linkedin.com/in/yourprofile">LinkedIn</a>
+    <a href="mailto:youremail@gmail.com">Email</a>
+    <a href="https://wa.me/923000000000">WhatsApp</a>
+    <a href="https://twitter.com/yourhandle">X</a>
+  </div>
+  © 2026 YOUR NAME · SEO Specialist. Built with care.
+</footer>
+
+<script>
+  // sticky nav border
+  const header=document.getElementById('top');
+  addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>10));
+
+  // mobile menu
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',()=>menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+  // scroll reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // animated counters
+  function runCounters(){
+    document.querySelectorAll('[data-count]').forEach(el=>{
+      const end=+el.dataset.count;let cur=0;const step=Math.max(1,Math.ceil(end/45));
+      const t=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(t)}el.textContent=cur},22);
+    });
+  }
+  const heroIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){runCounters();heroIO.disconnect()}})});
+  heroIO.observe(document.querySelector('.hero-stats'));
+
+  // SIGNATURE: client row climbs the SERP ladder 9 -> 1
+  (function(){
+    const ladder=document.getElementById('ladder');
+    const steps=[9,5,2,1];let i=0;
+    function climb(){
+      if(i>=steps.length)return;
+      const pos=steps[i];
+      const rows=[...ladder.children];
+      const client=rows.find(r=>r.querySelector('small').textContent==='Your campaign');
+      client.querySelector('.rank-pos').textContent=pos;
+      client.dataset.pos=pos;
+      // reorder by pos
+      rows.sort((a,b)=>(+a.dataset.pos)-(+b.dataset.pos)).forEach(r=>ladder.appendChild(r));
+      client.classList.toggle('win',pos===1);
+      const mv=client.querySelector('.rank-move');
+      if(i>0){mv.classList.remove('down');mv.textContent='▴ '+(steps[i-1]-pos)}
+      i++;setTimeout(climb,1400);
+    }
+    setTimeout(climb,1200);
+  })();
+</script>
+</body>
+</html>
